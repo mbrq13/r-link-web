@@ -6,6 +6,11 @@ Public static product UI for R//LINK. Deploy this repository root to Cloudflare
 Pages. It contains no robot drivers, calibration values, private camera URL, or
 credentials.
 
+The current UI presents Cube #001 as a remote robot lab: a product landing,
+node detail, private operator cockpit, and a locally validated **Request a
+demo** form. The demo form intentionally sends and stores nothing; see
+[`docs/PRODUCT_UI.md`](docs/PRODUCT_UI.md) for its future integration boundary.
+
 For local development:
 
 ```bash

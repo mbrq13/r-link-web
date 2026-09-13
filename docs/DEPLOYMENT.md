@@ -15,3 +15,10 @@ scripts/prepare-frontend-config.sh
 `config.local.js` is ignored by Git. The Cube node must allow the Pages origin
 through `ALLOWED_ORIGINS`; do not use wildcard CORS. The web site never needs
 serial, SSH, tunnel credentials, or a private camera endpoint.
+
+The demo-request modal is local-only in this phase. Do not point it at a node
+endpoint: a real submission path belongs in separately configured external
+infrastructure (for example, a Cloudflare Worker in front of a CRM or email
+service). Any future media configuration must likewise use public WebRTC/HTTPS
+endpoints and short-lived credentials, never a private camera URL or token in
+this repository.
