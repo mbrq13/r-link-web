@@ -1,5 +1,7 @@
 # R//LINK Web
 
+![R//LINK network](docs/assets/network.svg)
+
 Public static product UI for R//LINK. Deploy this repository root to Cloudflare
 Pages. It contains no robot drivers, calibration values, private camera URL, or
 credentials.
@@ -15,3 +17,6 @@ scripts/start-frontend-dev.sh
 
 For production, generate `config.local.js` using the public `https://cube...`
 and `wss://cube...` endpoints. The file is intentionally ignored by Git.
+
+The browser never connects to a serial port or local robot process directly.
+It communicates only with the configured Cube API over HTTPS/WSS.

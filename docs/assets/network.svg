@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="R LINK network">
+  <rect width="1000" height="300" rx="18" fill="#090d12"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="500" y="48" fill="#59d8c5" font-size="18" font-weight="700">BUILD ON REAL ROBOTS. FROM ANYWHERE.</text>
+    <g fill="#111821" stroke="#31505a" stroke-width="2"><rect x="55" y="115" width="185" height="85" rx="11"/><rect x="405" y="115" width="190" height="85" rx="11"/><rect x="760" y="115" width="185" height="85" rx="11"/></g>
+    <g fill="#edf3f6" font-size="18" font-weight="700"><text x="147" y="151">R//LINK Web</text><text x="500" y="151">Cube Node</text><text x="852" y="151">Cube #001</text></g>
+    <g fill="#93a3af" font-size="13"><text x="147" y="174">Cloudflare Pages</text><text x="500" y="174">HTTPS · WSS · SafetyGateway</text><text x="852" y="174">SO-ARM · camera</text></g>
+    <g fill="none" stroke="#59d8c5" stroke-width="3"><path d="M240 157h153"/><path d="M595 157h153"/></g>
+  </g>
+</svg>
