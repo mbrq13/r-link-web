@@ -16,6 +16,10 @@ scripts/prepare-frontend-config.sh
 through `ALLOWED_ORIGINS`; do not use wildcard CORS. The web site never needs
 serial, SSH, tunnel credentials, or a private camera endpoint.
 
+For local development, `scripts/start-frontend-dev.sh` supplies the same SPA
+history fallback as `_redirects`; direct routes such as `/session/soarm-001`
+therefore work on port 3000 too.
+
 The demo-request modal is local-only in this phase. Do not point it at a node
 endpoint: a real submission path belongs in separately configured external
 infrastructure (for example, a Cloudflare Worker in front of a CRM or email
