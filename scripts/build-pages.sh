@@ -12,7 +12,7 @@ output_dir="${repo_root}/dist"
 mkdir -p "${output_dir}"
 
 cp "${repo_root}/index.html" "${repo_root}/app.js" "${repo_root}/config.js" \
-  "${repo_root}/styles.css" "${repo_root}/controls.css" "${repo_root}/_redirects" \
+  "${repo_root}/styles.css" "${repo_root}/controls.css" "${repo_root}/design.css" "${repo_root}/_redirects" \
   "${repo_root}/_headers" "${output_dir}/"
 
 # Do not interpolate shell variables into JavaScript source. A quote, a
