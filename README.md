@@ -20,8 +20,20 @@ scripts/prepare-frontend-config.sh
 scripts/start-frontend-dev.sh
 ```
 
-For production, generate `config.local.js` using the public `https://cube...`
-and `wss://cube...` endpoints. The file is intentionally ignored by Git.
+For production on Cloudflare Pages, use the build command
+`scripts/build-pages.sh` and build output directory `dist`. Set these **Pages
+production environment variables** (they are public browser URLs, not secrets):
+
+```text
+PUBLIC_API_URL=https://cube.r-link.site
+PUBLIC_WS_URL=wss://cube.r-link.site
+PUBLIC_CAMERA_URL=                 # optional; omit or leave empty for now
+```
+
+The build creates `dist/config.local.js`; the source file remains ignored by
+Git. `cube.r-link.site` must point to the local node through Cloudflare Tunnel
+and be protected by Cloudflare Access. See the node repository's
+`docs/REMOTE_WEB_DEMO.md` for the exact local variables and tunnel procedure.
 
 The browser never connects to a serial port or local robot process directly.
 It communicates only with the configured Cube API over HTTPS/WSS.

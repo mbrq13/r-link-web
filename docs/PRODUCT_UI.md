@@ -28,6 +28,11 @@ a future WebRTC media track; neither manufactures a media connection nor
 affects robot control. The 3D Twin tab is read-only and says `Coming from node
 / unavailable` until a node-provided twin is available.
 
+The Teleoperate tab is touch-first: XY arrows and explicit Z+/Z− controls each
+send a single bounded Cartesian step. The browser receives the accepted IK
+residual, but it never chooses joints. Keyboard `W/S`, `A/D`, and `R/F` remains
+an optional local convenience and sends the identical finite XYZ messages.
+
 ## Request a demo
 
 The modal collects name, email, optional company, and use case with local
