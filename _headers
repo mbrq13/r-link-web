@@ -1,0 +1,5 @@
+# Runtime endpoint configuration must never outlive a deployment in a browser.
+# It contains no secret, but an old API origin makes the SPA silently fall back
+# to its own Pages hostname and appear OFFLINE.
+/config.local.js
+  Cache-Control: no-store, max-age=0
