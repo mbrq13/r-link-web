@@ -19,7 +19,7 @@ cp "${repo_root}/index.html" "${repo_root}/app.js" "${repo_root}/config.js" \
 # newline, or a copied value with surrounding quotes would turn config.local.js
 # into invalid syntax. Node's JSON serializer produces valid JavaScript string
 # literals for every environment-variable value.
-OUTPUT_CONFIG_PATH="${output_dir}/config.local.js" OUTPUT_INDEX_PATH="${output_dir}/index.html" node <<'NODE'
+OUTPUT_CONFIG_PATH="${output_dir}/config.local.js" OUTPUT_APP_PATH="${output_dir}/app.js" OUTPUT_INDEX_PATH="${output_dir}/index.html" node <<'NODE'
 const fs = require("node:fs");
 const crypto = require("node:crypto");
 
@@ -36,14 +36,20 @@ fs.writeFileSync(process.env.OUTPUT_CONFIG_PATH, configSource, "utf8");
 // config.local.js can remain in a mobile browser cache. A content-versioned
 // URL makes a deployment request the matching configuration immediately.
 const version = crypto.createHash("sha256").update(configSource).digest("hex").slice(0, 12);
+const appSource = fs.readFileSync(process.env.OUTPUT_APP_PATH, "utf8");
+const appVersion = crypto.createHash("sha256").update(appSource).digest("hex").slice(0, 12);
 const indexPath = process.env.OUTPUT_INDEX_PATH;
 const index = fs.readFileSync(indexPath, "utf8");
-const renderedIndex = index.replace(
+let renderedIndex = index.replace(
   'src="/config.local.js"',
   `src="/config.local.js?v=${version}"`,
 );
 if (renderedIndex === index) {
   throw new Error("Could not add a version to config.local.js in index.html");
+}
+renderedIndex = renderedIndex.replace('src="/app.js"', `src="/app.js?v=${appVersion}"`);
+if (!renderedIndex.includes(`/app.js?v=${appVersion}`)) {
+  throw new Error("Could not add a content version to app.js in index.html");
 }
 fs.writeFileSync(indexPath, renderedIndex, "utf8");
 NODE
