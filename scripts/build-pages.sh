@@ -13,10 +13,25 @@ mkdir -p "${output_dir}"
 
 cp "${repo_root}/index.html" "${repo_root}/app.js" "${repo_root}/config.js" \
   "${repo_root}/styles.css" "${repo_root}/controls.css" "${repo_root}/_redirects" "${output_dir}/"
-sed \
-  -e "s|__PUBLIC_API_URL__|${PUBLIC_API_URL}|g" \
-  -e "s|__PUBLIC_WS_URL__|${PUBLIC_WS_URL}|g" \
-  -e "s|__PUBLIC_CAMERA_URL__|${PUBLIC_CAMERA_URL}|g" \
-  "${repo_root}/config.local.template.js" > "${output_dir}/config.local.js"
+
+# Do not interpolate shell variables into JavaScript source. A quote, a
+# newline, or a copied value with surrounding quotes would turn config.local.js
+# into invalid syntax. Node's JSON serializer produces valid JavaScript string
+# literals for every environment-variable value.
+OUTPUT_CONFIG_PATH="${output_dir}/config.local.js" node <<'NODE'
+const fs = require("node:fs");
+
+const config = {
+  apiBase: process.env.PUBLIC_API_URL,
+  wsBase: process.env.PUBLIC_WS_URL,
+  cameraUrl: process.env.PUBLIC_CAMERA_URL || "",
+};
+
+fs.writeFileSync(
+  process.env.OUTPUT_CONFIG_PATH,
+  `window.RLINK_CONFIG = ${JSON.stringify(config, null, 2)};\n`,
+  "utf8",
+);
+NODE
 
 echo "Built static Pages output in ${output_dir} (public URLs only)."
