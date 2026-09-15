@@ -51,6 +51,19 @@ renderedIndex = renderedIndex.replace('src="/app.js"', `src="/app.js?v=${appVers
 if (!renderedIndex.includes(`/app.js?v=${appVersion}`)) {
   throw new Error("Could not add a content version to app.js in index.html");
 }
+
+// app.js is already versioned, but an old browser could otherwise combine it
+// with cached CSS after a visual deployment. Version every stylesheet from the
+// same artifact so markup, behavior, and presentation always travel together.
+for (const stylesheet of ["styles.css", "controls.css", "design.css"]) {
+  const source = fs.readFileSync(`${process.env.OUTPUT_CONFIG_PATH.replace(/config\.local\.js$/, "")}${stylesheet}`, "utf8");
+  const stylesheetVersion = crypto.createHash("sha256").update(source).digest("hex").slice(0, 12);
+  const reference = `href="/${stylesheet}"`;
+  renderedIndex = renderedIndex.replace(reference, `href="/${stylesheet}?v=${stylesheetVersion}"`);
+  if (!renderedIndex.includes(`/${stylesheet}?v=${stylesheetVersion}`)) {
+    throw new Error(`Could not add a content version to ${stylesheet} in index.html`);
+  }
+}
 fs.writeFileSync(indexPath, renderedIndex, "utf8");
 NODE
 
