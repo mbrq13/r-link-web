@@ -140,3 +140,7 @@ summary { font-size: .75rem; }
 .network-camera-axis::before,.network-camera-axis::after { content:""; position:absolute; background:rgba(141,229,208,.42); }
 .network-camera-axis::before { top:0; bottom:0; left:50%; width:1px; }
 .network-camera-axis::after { right:0; left:0; top:50%; height:1px; }
+
+/* Honeypot: hidden from people and assistive technology; filled bot requests
+   are accepted without forwarding an email. */
+.contact-honeypot { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
