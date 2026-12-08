@@ -1,61 +1,24 @@
-# Product UI — Remote Robot Lab
+# R//LINK Web: pantallas y alcance
 
-R//LINK Web is a static, database-free SPA. It presents the first configured
-node, Cube #001 / SO-ARM, without representing unimplemented commercial or
-access features as available.
+R//LINK Web es una SPA estática. Muestra Cube #001 y se conecta al nodo por HTTPS y WebSocket; no contiene drivers, calibración ni credenciales del robot.
 
-Routes:
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Landing con el concepto de acceso remoto, el flujo y el estado del primer nodo. |
+| `/robots` | Nodos configurados; por ahora, Cube #001. |
+| `/robots/soarm-001` | Estado, capacidades reportadas y acceso a sesión. |
+| `/session/soarm-001` | Cámara, estado de la celda, STOP, teleoperación, código y referencia cinemática. |
 
-- `/` — product landing: remote-lab message, workflow, safety context,
-  capabilities, and Cube #001 overview.
-- `/robots` — configured-node catalog; it is not a public booking catalog.
-- `/robots/soarm-001` — node status, node-reported capabilities, safety and
-  access requirements, and separate demo/session actions.
-- `/session/soarm-001` — private cockpit with session/cell status, prioritized
-  STOP, video states, teleop/code panels, and a read-only 3D Twin placeholder.
+## Sesión de control
 
-## Node contract and session boundary
+El nodo concede una sesión a un operador cuando informa `AVAILABLE`. El token se conserva en memoria del navegador. Los controles XYZ envían pasos cartesianos finitos al nodo; la web no calcula ángulos de servo. `W/S`, `A/D` y `R/F` son alternativas de teclado a los botones. La cámara informa estados de conexión, pero el video no decide si se puede mover el robot.
 
-The frontend calls only the existing Cube REST endpoints and its authenticated
-session WebSocket. `Start session` is rendered enabled only for a node status
-of `AVAILABLE`. Session tokens remain in JavaScript memory only; they are not
-written to local storage, cookies, query history, or configuration files.
+La pestaña de código envía el programa al nodo para validación y preflight. La ejecución física requiere un backend real, un preflight exitoso y confirmación explícita. La pestaña de referencia cinemática muestra lecturas articulares y un esquema de solo lectura; no es una escena 3D sincronizada.
 
-The cockpit labels `SIMULATION BACKEND` and `REAL ROBOT` from the node-reported
-backend. Video has explicit `OFFLINE`, `CONNECTING`, `LIVE`, and `PAUSED` UI
-states. `Enable audio` and `Resume video` are intentionally UX affordances for
-a future WebRTC media track; neither manufactures a media connection nor
-affects robot control. The 3D Twin tab is read-only and says `Coming from node
-/ unavailable` until a node-provided twin is available.
+## Solicitud de contacto
 
-The Teleoperate tab is touch-first: XY arrows and explicit Z+/Z− controls each
-send a single bounded Cartesian step. The browser receives the accepted IK
-residual, but it never chooses joints. Keyboard `W/S`, `A/D`, and `R/F` remains
-an optional local convenience and sends the identical finite XYZ messages.
+El formulario de **Request a demo** valida nombre, correo y caso de uso y envía los datos a `/api/contact`. La función de Cloudflare Pages usa Resend para entregar un correo al equipo. Sin las variables de producción descritas en [CONTACT_FORM.md](CONTACT_FORM.md), el endpoint responde `503` y la web muestra el error. El servidor local de desarrollo solo sirve archivos estáticos; no ejecuta Pages Functions.
 
-## Request a demo
+## Alcance actual
 
-The modal collects name, email, optional company, and use case with local
-validation. On completion it explicitly confirms that no request was sent and
-no personal data was stored. It does not use `REQUEST_DEMO_URL` and does not
-call a new REST endpoint.
-
-To enable submissions later, wire the form submission handler to an approved
-external service such as a Cloudflare Worker, CRM, or transactional email
-service. That integration must define consent text, anti-abuse controls,
-retention, error handling, and the public endpoint configuration. It is
-deliberately outside this static client and requires infrastructure work.
-
-## Not implemented
-
-- WebRTC/LiveKit video and audio delivery with browser-compatible ephemeral
-  media credentials.
-- Authentication, authorization, access approvals, public reservations, and
-  payment.
-- Real CRM or email form delivery.
-- A node-synchronized 3D digital twin.
-- Session history or result storage.
-
-These need changes in `r-link-node` and/or external infrastructure. This web
-repository must remain an HTTPS/WSS client and must never become a bridge to
-serial/USB, hardware drivers, robot calibration, or secrets.
+El repositorio no implementa autenticación pública autónoma, reservas, pagos, historial de sesiones, audio WebRTC ni un gemelo digital sincronizado. El acceso físico remoto depende de la configuración local del nodo y de la protección del endpoint público.

@@ -1,8 +1,10 @@
-# Cube #001 documentation
+# Cube #001 desde R//LINK Web
 
-The operational and safety documentation remains with the Cube node source.
-For a public deployment, publish this frontend alongside a separately managed
-Cube node API; do not expose local serial ports, calibration files, or node
-credentials from the web repository.
+Cube #001 es el primer nodo mostrado por la interfaz. La web presenta su estado, cámara y controles cuando el nodo está conectado. El proceso que maneja la sesión, la cinemática, el watchdog y los límites vive en [r-link-node](https://github.com/mbrq13/r-link-node).
 
-The session UI connects only through the configured HTTPS/WSS API endpoint.
+```text
+Navegador → HTTPS / WebSocket → API del nodo → SafetyGateway → SO-ARM o MuJoCo
+Cámara MJPEG ────────────────────────────────────────────────→ navegador
+```
+
+Para arrancar ambos repositorios en simulación, sigue el [inicio rápido de r-link-node](https://github.com/mbrq13/r-link-node#inicio-rápido-nodo-y-web-en-simulación). Para un brazo físico, consulta su [guía de teleoperación remota](https://github.com/mbrq13/r-link-node/blob/main/docs/REMOTE_WEB_DEMO.md).
