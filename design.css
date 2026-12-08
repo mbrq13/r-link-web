@@ -70,18 +70,18 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opa
 details { border-top: 1px solid var(--line-soft); padding-top: 11px; }
 summary { font-size: .75rem; }
 
-/* A read-only blueprint is deliberately framed as a reference, not a fake 3D twin. */
-.blueprint-panel { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr); gap: 22px; align-items: center; min-height: 330px; }
-.blueprint-panel h2 { margin: 0; font-size: 1.55rem; }
-.blueprint-panel p { margin: 8px 0; }
-.blueprint-figure { position: relative; min-height: 265px; overflow: hidden; border: 1px solid #3a484d; border-radius: 4px; background-color: #0c1215; background-image: linear-gradient(#8de5d018 1px, transparent 1px), linear-gradient(90deg, #8de5d018 1px, transparent 1px); background-size: 24px 24px; }
-.blueprint-origin, .blueprint-tcp, .blueprint-frame { position: absolute; z-index: 2; font: 700 .61rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
-.blueprint-origin { left: 24px; bottom: 31px; color: var(--ink); }
-.blueprint-tcp { right: 22px; top: 39px; color: var(--teal); }
-.blueprint-frame { color: var(--muted); }.frame-x { right: 18px; bottom: 24px; color: #e87878; }.frame-y { right: 18px; bottom: 44px; color: var(--teal); }.frame-z { right: 18px; bottom: 64px; color: #87b7eb; }
+/* The read-only kinematic diagram shows joint context without implying a live 3D twin. */
+.kinematic-panel { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr); gap: 22px; align-items: center; min-height: 330px; }
+.kinematic-panel h2 { margin: 0; font-size: 1.55rem; }
+.kinematic-panel p { margin: 8px 0; }
+.kinematic-figure { position: relative; min-height: 265px; overflow: hidden; border: 1px solid #3a484d; border-radius: 4px; background-color: #0c1215; background-image: linear-gradient(#8de5d018 1px, transparent 1px), linear-gradient(90deg, #8de5d018 1px, transparent 1px); background-size: 24px 24px; }
+.kinematic-origin, .kinematic-tcp, .kinematic-frame { position: absolute; z-index: 2; font: 700 .61rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+.kinematic-origin { left: 24px; bottom: 31px; color: var(--ink); }
+.kinematic-tcp { right: 22px; top: 39px; color: var(--teal); }
+.kinematic-frame { color: var(--muted); }.frame-x { right: 18px; bottom: 24px; color: #e87878; }.frame-y { right: 18px; bottom: 44px; color: var(--teal); }.frame-z { right: 18px; bottom: 64px; color: #87b7eb; }
 .link { position: absolute; display: block; height: 9px; border: 1px solid var(--teal); background: #8de5d026; transform-origin: left center; }.link-a { left: 49px; bottom: 59px; width: 113px; transform: rotate(-56deg); }.link-b { left: 111px; bottom: 152px; width: 105px; transform: rotate(19deg); }.link-c { left: 206px; bottom: 117px; width: 64px; transform: rotate(-48deg); }
-.blueprint-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 17px; border-top: 1px solid var(--line); }
-.blueprint-readings div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font: .67rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }.blueprint-readings div:nth-child(odd) { padding-right: 12px; }.blueprint-readings div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line-soft); }.blueprint-readings span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }.blueprint-readings strong { color: var(--ink); white-space: nowrap; }
+.kinematic-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 17px; border-top: 1px solid var(--line); }
+.kinematic-readings div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font: .67rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }.kinematic-readings div:nth-child(odd) { padding-right: 12px; }.kinematic-readings div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line-soft); }.kinematic-readings span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }.kinematic-readings strong { color: var(--ink); white-space: nowrap; }
 
 @media (max-width: 1120px) {
   .cockpit { grid-template-columns: 210px minmax(0, 1fr); }
@@ -109,13 +109,13 @@ summary { font-size: .75rem; }
   .media-stage { min-height: min(55vh, 440px); }.media-controls span { width: 100%; margin-left: 0; }
   .control-card { padding: 14px; }.cartesian-controls { padding: 14px 10px; }.cartesian-button { width: 64px; height: 64px; }.xy-pad { width: 226px; height: 226px; }
   .z-controls { gap: 8px; }.z-button, .gripper .button { min-height: 52px; }.gripper { gap: 8px; }
-  .blueprint-panel { grid-template-columns: 1fr; min-height: 0; }.blueprint-figure { min-height: 220px; }.blueprint-readings { margin-bottom: 8px; }
+  .kinematic-panel { grid-template-columns: 1fr; min-height: 0; }.kinematic-figure { min-height: 220px; }.kinematic-readings { margin-bottom: 8px; }
 }
 
 @media (max-width: 390px) {
   .console-actions .button { font-size: .62rem; letter-spacing: .045em; }.console-meta { font-size: .62rem; }
   .cartesian-button { width: 60px; height: 60px; }.xy-pad { width: 212px; height: 212px; }
-  .blueprint-readings { grid-template-columns: 1fr; }.blueprint-readings div:nth-child(odd), .blueprint-readings div:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; }
+  .kinematic-readings { grid-template-columns: 1fr; }.kinematic-readings div:nth-child(odd), .kinematic-readings div:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; }
 }
 
 /* Public network landing: evidence of a physical node, not a generic product
