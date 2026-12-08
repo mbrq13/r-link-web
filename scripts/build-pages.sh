@@ -15,6 +15,13 @@ cp "${repo_root}/index.html" "${repo_root}/app.js" "${repo_root}/config.js" \
   "${repo_root}/styles.css" "${repo_root}/controls.css" "${repo_root}/design.css" "${repo_root}/_redirects" \
   "${repo_root}/_headers" "${output_dir}/"
 
+# The demo page serves the MP4 with a video player. README links point here
+# because GitHub's repository file view does not play the committed MP4.
+mkdir -p "${output_dir}/media"
+cp "${repo_root}/demo.html" "${output_dir}/"
+cp "${repo_root}/docs/media/r-link-demo.mp4" "${output_dir}/media/"
+cp "${repo_root}/docs/assets/live-cockpit.jpg" "${output_dir}/media/"
+
 # Do not interpolate shell variables into JavaScript source. A quote, a
 # newline, or a copied value with surrounding quotes would turn config.local.js
 # into invalid syntax. Node's JSON serializer produces valid JavaScript string
