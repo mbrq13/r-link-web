@@ -17,10 +17,10 @@ cp "${repo_root}/index.html" "${repo_root}/app.js" "${repo_root}/config.js" \
 
 # The demo page serves the MP4 with a video player. README links point here
 # because GitHub's repository file view does not play the committed MP4.
-mkdir -p "${output_dir}/media"
+mkdir -p "${output_dir}/docs/media" "${output_dir}/docs/assets"
 cp "${repo_root}/demo.html" "${output_dir}/"
-cp "${repo_root}/docs/media/r-link-demo.mp4" "${output_dir}/media/"
-cp "${repo_root}/docs/assets/live-cockpit.jpg" "${output_dir}/media/"
+cp "${repo_root}/docs/media/r-link-demo.mp4" "${output_dir}/docs/media/"
+cp "${repo_root}/docs/assets/live-cockpit.jpg" "${output_dir}/docs/assets/"
 
 # Do not interpolate shell variables into JavaScript source. A quote, a
 # newline, or a copied value with surrounding quotes would turn config.local.js
